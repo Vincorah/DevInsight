@@ -1,0 +1,59 @@
+{% extends 'blog/base.html' %}
+{% block title %}Search{% if query %}: {{ query }}{% endif %} — DevInsight{% endblock %}
+{% block content %}
+
+<section class="search-section">
+    <div class="container">
+        <h1>Search Articles</h1>
+        <form class="search-bar" action="{% url 'search_posts' %}" method="GET">
+            <input type="text" name="q" placeholder="Search by title or content..." value="{{ query|default:'' }}" autofocus>
+            <button type="submit" class="btn-primary">Search</button>
+        </form>
+    </div>
+</section>
+
+<section class="posts-section">
+    <div class="container">
+        {% if query %}
+        <div class="results-count">
+            <p>Found <strong>{{ page_obj.paginator.count }}</strong> result{{ page_obj.paginator.count|pluralize }} for "<em>{{ query }}</em>"</p>
+        </div>
+        {% endif %}
+
+        {% if page_obj.object_list %}
+        <div class="post-grid">
+            {% for post in page_obj %}
+            <article class="post-card fade-in">
+                <div class="post-card-image-wrapper">
+                    {% if post.featured_image %}
+                    <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="post-card-image">
+                    {% else %}
+                    <div class="no-image"><i class="fas fa-file-alt"></i></div>
+                    {% endif %}
+                </div>
+                <div class="post-card-body">
+                    <div class="post-card-meta">
+                        {% if post.category %}
+                        <span class="post-category-badge badge-{% if post.category.slug == 'technology' %}tech{% elif post.category.slug == 'health-wellness' %}health{% else %}research{% endif %}">{{ post.category.name }}</span>
+                        {% endif %}
+                        <span class="post-date">{{ post.created_at|date:"M d, Y" }}</span>
+                    </div>
+                    <h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+                    <p>{{ post.excerpt|truncatewords:20 }}</p>
+                    <div class="post-card-footer">
+                        <span class="read-time"><i class="far fa-clock"></i> {{ post.reading_time }} min</span>
+                        <a href="{{ post.get_absolute_url }}" class="read-more">Read →</a>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% elif query %}
+        <div class="empty-state">
+            <h3>No results found</h3>
+            <p>Try different keywords or browse our <a href="{% url 'post_list' %}">latest articles</a>.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

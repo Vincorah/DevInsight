@@ -1,0 +1,96 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}DevInsight — Tech, Health & Research Blog{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}DevInsight delivers deep insights on Technology, Health & Wellness, and Research & Science. Stay informed with premium articles and tutorials.{% endblock %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'blog/css/style.css' %}">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="{% url 'home' %}" class="logo">DevInsight</a>
+
+            <button class="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <div class="nav-links">
+                <a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a>
+                <a href="{% url 'post_list' %}" class="{% if request.resolver_match.url_name == 'post_list' %}active{% endif %}">Blog</a>
+                <a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">About</a>
+                <a href="{% url 'post_list' %}" class="btn-primary">Explore</a>
+            </div>
+
+            <form class="nav-search" action="{% url 'search_posts' %}" method="GET">
+                <span class="nav-search-icon"><i class="fas fa-search"></i></span>
+                <input type="text" name="q" placeholder="Search articles..." value="{{ request.GET.q|default:'' }}">
+            </form>
+        </div>
+    </header>
+
+    <!-- Messages -->
+    {% if messages %}
+    <ul class="messages">
+        {% for message in messages %}
+        <li class="{{ message.tags }}">{{ message }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3 class="logo">DevInsight</h3>
+                    <p>Deep insights on Technology, Health & Wellness, and Research & Science. Premium content for curious minds.</p>
+                </div>
+                <div>
+                    <h4>Navigate</h4>
+                    <div class="footer-links">
+                        <a href="{% url 'home' %}">Home</a>
+                        <a href="{% url 'post_list' %}">Blog</a>
+                        <a href="{% url 'about' %}">About</a>
+                        <a href="{% url 'search_posts' %}">Search</a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Categories</h4>
+                    <div class="footer-links">
+                        {% load blog_tags %}
+                        {% get_categories as footer_categories %}
+                        {% for cat in footer_categories %}
+                        <a href="{% url 'category_posts' slug=cat.slug %}">{{ cat.name }}</a>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div>
+                    <h4>Connect</h4>
+                    <div class="footer-links">
+                        <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+                        <a href="#"><i class="fab fa-github"></i> GitHub</a>
+                        <a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                        <a href="mailto:contact@devinsight.com"><i class="fas fa-envelope"></i> Email</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 DevInsight. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'blog/js/main.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+{% extends 'blog/base.html' %}
+{% load static %}
+
+{% block title %}DevInsight — Tech, Health & Research Blog{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <span class="hero-badge">✦ Tech · Health · Research</span>
+        <h1>Deep Insights for Curious Minds</h1>
+        <p>Explore cutting-edge articles on technology, health & wellness, and scientific research — written to inform, inspire, and empower.</p>
+        <div class="hero-buttons">
+            <a href="{% url 'post_list' %}" class="btn-primary">Start Reading</a>
+            <a href="{% url 'about' %}" class="btn-secondary">Learn More</a>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Post -->
+{% if featured_post %}
+<section class="featured-section">
+    <div class="container fade-in">
+        <div class="featured-card">
+            {% if featured_post.featured_image %}
+            <img src="{{ featured_post.featured_image.url }}" alt="{{ featured_post.title }}">
+            {% else %}
+            <div class="no-image"><i class="fas fa-newspaper"></i></div>
+            {% endif %}
+            <div class="featured-card-body">
+                <span class="featured-label">⭐ Featured</span>
+                <h2>{{ featured_post.title }}</h2>
+                <p>{{ featured_post.excerpt }}</p>
+                <a href="{{ featured_post.get_absolute_url }}" class="btn-primary">Read Article</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Categories -->
+<section class="categories-section">
+    <div class="container">
+        <div class="section-header fade-in">
+            <span class="section-label">Explore Topics</span>
+            <h2>Our Content Pillars</h2>
+            <p>Three domains. Infinite insights. Choose your area of curiosity.</p>
+        </div>
+        <div class="category-grid">
+            {% for category in categories %}
+            <a href="{% url 'category_posts' slug=category.slug %}" class="category-card fade-in" style="--cat-color: {{ category.color }}">
+                <div class="category-icon" style="color: {{ category.color }}">
+                    <i class="{{ category.icon }}"></i>
+                </div>
+                <h3>{{ category.name }}</h3>
+                <p>{{ category.description|truncatewords:15 }}</p>
+                <span class="category-count">{{ category.post_count }} article{{ category.post_count|pluralize }}</span>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Latest Posts -->
+{% if latest_posts %}
+<section class="latest-section">
+    <div class="container">
+        <div class="section-header fade-in">
+            <span class="section-label">Fresh Content</span>
+            <h2>Latest Articles</h2>
+            <p>Stay up to date with our newest insights and discoveries.</p>
+        </div>
+        <div class="post-grid">
+            {% for post in latest_posts %}
+            <article class="post-card fade-in">
+                <div class="post-card-image-wrapper">
+                    {% if post.featured_image %}
+                    <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="post-card-image">
+                    {% else %}
+                    <div class="no-image"><i class="fas fa-file-alt"></i></div>
+                    {% endif %}
+                </div>
+                <div class="post-card-body">
+                    <div class="post-card-meta">
+                        {% if post.category %}
+                        <span class="post-category-badge badge-{% if post.category.slug == 'technology' %}tech{% elif post.category.slug == 'health-wellness' %}health{% else %}research{% endif %}">
+                            {{ post.category.name }}
+                        </span>
+                        {% endif %}
+                        <span class="post-date">{{ post.created_at|date:"M d, Y" }}</span>
+                    </div>
+                    <h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+                    <p>{{ post.excerpt|truncatewords:20 }}</p>
+                    <div class="post-card-footer">
+                        <span class="read-time"><i class="far fa-clock"></i> {{ post.reading_time }} min read</span>
+                        <a href="{{ post.get_absolute_url }}" class="read-more">Read →</a>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        <div style="text-align:center; margin-top:48px;">
+            <a href="{% url 'post_list' %}" class="btn-secondary">View All Articles →</a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Newsletter -->
+<section class="newsletter-section">
+    <div class="container fade-in">
+        <h2>Stay in the Loop</h2>
+        <p>Get weekly insights on tech, health, and research delivered to your inbox.</p>
+        <form class="newsletter-form" id="newsletter-form" action="{% url 'subscribe' %}" method="POST">
+            {% csrf_token %}
+            <input type="email" name="email" placeholder="Enter your email address" required>
+            <button type="submit" class="btn-primary">Subscribe</button>
+        </form>
+        <div id="newsletter-msg"></div>
+    </div>
+</section>
+
+{% endblock %}

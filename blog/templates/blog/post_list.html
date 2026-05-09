@@ -1,0 +1,78 @@
+{% extends 'blog/base.html' %}
+{% block title %}Blog — DevInsight{% endblock %}
+{% block content %}
+
+<section class="category-hero">
+    <div class="container">
+        <h1>Blog</h1>
+        <p>All articles across Technology, Health, and Research</p>
+    </div>
+</section>
+
+<section class="posts-section">
+    <div class="container">
+        <!-- Filter Tabs -->
+        <div class="filter-tabs">
+            <a href="{% url 'post_list' %}" class="filter-tab {% if not active_category and not active_tag %}active{% endif %}">All</a>
+            {% for cat in categories %}
+            <a href="{% url 'post_list' %}?category={{ cat.slug }}" class="filter-tab {% if active_category.slug == cat.slug %}active{% endif %}">{{ cat.name }}</a>
+            {% endfor %}
+        </div>
+
+        {% if page_obj.object_list %}
+        <div class="post-grid">
+            {% for post in page_obj %}
+            <article class="post-card fade-in">
+                <div class="post-card-image-wrapper">
+                    {% if post.featured_image %}
+                    <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="post-card-image">
+                    {% else %}
+                    <div class="no-image"><i class="fas fa-file-alt"></i></div>
+                    {% endif %}
+                </div>
+                <div class="post-card-body">
+                    <div class="post-card-meta">
+                        {% if post.category %}
+                        <span class="post-category-badge badge-{% if post.category.slug == 'technology' %}tech{% elif post.category.slug == 'health-wellness' %}health{% else %}research{% endif %}">{{ post.category.name }}</span>
+                        {% endif %}
+                        <span class="post-date">{{ post.created_at|date:"M d, Y" }}</span>
+                    </div>
+                    <h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+                    <p>{{ post.excerpt|truncatewords:20 }}</p>
+                    <div class="post-card-footer">
+                        <span class="read-time"><i class="far fa-clock"></i> {{ post.reading_time }} min</span>
+                        <a href="{{ post.get_absolute_url }}" class="read-more">Read →</a>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        {% if page_obj.has_other_pages %}
+        <div class="pagination">
+            {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}{% if active_category %}&category={{ active_category.slug }}{% endif %}">&laquo; Prev</a>
+            {% endif %}
+            {% for num in page_obj.paginator.page_range %}
+                {% if page_obj.number == num %}
+                <span class="current">{{ num }}</span>
+                {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                <a href="?page={{ num }}{% if active_category %}&category={{ active_category.slug }}{% endif %}">{{ num }}</a>
+                {% endif %}
+            {% endfor %}
+            {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}{% if active_category %}&category={{ active_category.slug }}{% endif %}">Next &raquo;</a>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        {% else %}
+        <div class="empty-state">
+            <h3>No articles found</h3>
+            <p>Check back soon for new content!</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

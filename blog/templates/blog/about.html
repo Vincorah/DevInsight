@@ -1,0 +1,81 @@
+{% extends 'blog/base.html' %}
+{% block title %}About — DevInsight{% endblock %}
+{% block content %}
+
+<section class="about-hero">
+    <div class="container">
+        <h1>About DevInsight</h1>
+        <p>Where technology, health, and research converge to spark knowledge and innovation.</p>
+    </div>
+</section>
+
+<section class="about-section">
+    <div class="container">
+        <div class="about-grid fade-in">
+            <div class="about-text">
+                <span class="section-label">Our Mission</span>
+                <h2>Bridging the Gap Between Knowledge and Impact</h2>
+                <p>DevInsight was created with a simple mission: to make complex topics in technology, health, and scientific research accessible to everyone. We believe that understanding these three pillars is essential in today's rapidly evolving world.</p>
+                <p>Our team of writers and researchers are passionate about distilling cutting-edge developments into clear, actionable insights that empower our readers to make informed decisions about their digital lives, personal wellness, and understanding of the world around them.</p>
+            </div>
+            <div>
+                <div class="about-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">{{ total_posts }}+</div>
+                        <div class="stat-label">Articles Published</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">{{ categories|length }}</div>
+                        <div class="stat-label">Topics Covered</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">10K+</div>
+                        <div class="stat-label">Monthly Readers</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="about-section" style="border-top:1px solid var(--border-color);">
+    <div class="container">
+        <div class="section-header fade-in">
+            <span class="section-label">What We Cover</span>
+            <h2>Three Pillars of Insight</h2>
+        </div>
+        <div class="mission-grid">
+            <div class="mission-card fade-in">
+                <div class="mission-icon" style="color:var(--accent-tech);">🖥️</div>
+                <h3>Technology</h3>
+                <p>From AI and software engineering to cybersecurity and emerging tech — we break down the innovations shaping tomorrow.</p>
+            </div>
+            <div class="mission-card fade-in">
+                <div class="mission-icon" style="color:var(--accent-health);">❤️</div>
+                <h3>Health & Wellness</h3>
+                <p>Evidence-based articles on nutrition, mental health, fitness, and holistic well-being to help you live your best life.</p>
+            </div>
+            <div class="mission-card fade-in">
+                <div class="mission-icon" style="color:var(--accent-research);">🔬</div>
+                <h3>Research & Science</h3>
+                <p>Exploring breakthroughs in science — from space exploration to biotech — and what they mean for humanity's future.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter -->
+<section class="newsletter-section">
+    <div class="container fade-in">
+        <h2>Join Our Community</h2>
+        <p>Subscribe and never miss an insight. Get curated articles delivered weekly.</p>
+        <form class="newsletter-form" id="newsletter-form" action="{% url 'subscribe' %}" method="POST">
+            {% csrf_token %}
+            <input type="email" name="email" placeholder="Enter your email address" required>
+            <button type="submit" class="btn-primary">Subscribe</button>
+        </form>
+        <div id="newsletter-msg"></div>
+    </div>
+</section>
+
+{% endblock %}

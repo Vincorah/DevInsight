@@ -1,0 +1,69 @@
+{% extends 'blog/base.html' %}
+{% block title %}{{ category.name }} — DevInsight{% endblock %}
+{% block content %}
+
+<section class="category-hero">
+    <div class="container">
+        <span class="post-category-badge badge-{% if category.slug == 'technology' %}tech{% elif category.slug == 'health-wellness' %}health{% else %}research{% endif %}" style="margin-bottom:16px; display:inline-block; font-size:0.85rem; padding:6px 18px;">
+            {{ category.name }}
+        </span>
+        <h1>{{ category.name }}</h1>
+        <p>{{ category.description }}</p>
+    </div>
+</section>
+
+<section class="posts-section">
+    <div class="container">
+        {% if page_obj.object_list %}
+        <div class="post-grid">
+            {% for post in page_obj %}
+            <article class="post-card fade-in">
+                <div class="post-card-image-wrapper">
+                    {% if post.featured_image %}
+                    <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="post-card-image">
+                    {% else %}
+                    <div class="no-image"><i class="fas fa-file-alt"></i></div>
+                    {% endif %}
+                </div>
+                <div class="post-card-body">
+                    <div class="post-card-meta">
+                        <span class="post-date">{{ post.created_at|date:"M d, Y" }}</span>
+                    </div>
+                    <h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+                    <p>{{ post.excerpt|truncatewords:20 }}</p>
+                    <div class="post-card-footer">
+                        <span class="read-time"><i class="far fa-clock"></i> {{ post.reading_time }} min</span>
+                        <a href="{{ post.get_absolute_url }}" class="read-more">Read →</a>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+
+        {% if page_obj.has_other_pages %}
+        <div class="pagination">
+            {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}">&laquo; Prev</a>
+            {% endif %}
+            {% for num in page_obj.paginator.page_range %}
+                {% if page_obj.number == num %}
+                <span class="current">{{ num }}</span>
+                {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                <a href="?page={{ num }}">{{ num }}</a>
+                {% endif %}
+            {% endfor %}
+            {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}">Next &raquo;</a>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        {% else %}
+        <div class="empty-state">
+            <h3>No articles in this category yet</h3>
+            <p>Check back soon for new content!</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
